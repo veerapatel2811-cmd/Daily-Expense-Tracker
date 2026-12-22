@@ -1,0 +1,320 @@
+/* ============================================================
+   /assets/css/style.css
+   Expense Tracker — Custom Styles
+   Built on Bootstrap 5.3
+   Fonts: DM Serif Display (headings) + DM Sans (body)
+   ============================================================ */
+
+/* ── CSS Variables (Design Tokens) ─────────────────────────── */
+:root {
+    /* Brand palette */
+    --et-green:       #1a7a4a;
+    --et-green-light: #e8f5ee;
+    --et-green-dark:  #145c38;
+    --et-accent:      #f0c040;    /* warm gold accent */
+    --et-danger:      #d94f3d;
+    --et-text:        #1c1c1e;
+    --et-muted:       #6b7280;
+    --et-border:      #e5e7eb;
+    --et-surface:     #f9fafb;
+    --et-card-bg:     #ffffff;
+
+    /* Typography */
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+
+    /* Spacing */
+    --et-radius:    12px;
+    --et-radius-lg: 20px;
+    --et-shadow:    0 2px 16px rgba(0,0,0,0.07);
+    --et-shadow-lg: 0 8px 32px rgba(0,0,0,0.11);
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    color: var(--et-text);
+    background: var(--et-surface);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.et-navbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--et-border);
+    padding: 0.75rem 0;
+    box-shadow: var(--et-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.et-brand {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--et-green) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.et-navbar .nav-link {
+    color: var(--et-muted) !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.et-navbar .nav-link:hover,
+.et-navbar .nav-link.active {
+    color: var(--et-green) !important;
+    background: var(--et-green-light);
+}
+
+.et-user-menu { font-weight: 500 !important; }
+
+/* ── Main content area ──────────────────────────────────────── */
+.et-main {
+    flex: 1;
+    padding: 2.5rem 0 3rem;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.et-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--et-border);
+    padding: 1.25rem 0;
+    color: var(--et-muted);
+    font-size: 0.8rem;
+    margin-top: auto;
+}
+
+/* ── Auth Card (login / register) ───────────────────────────── */
+.et-auth-wrapper {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.et-auth-card {
+    background: var(--et-card-bg);
+    border: 1px solid var(--et-border);
+    border-radius: var(--et-radius-lg);
+    box-shadow: var(--et-shadow-lg);
+    padding: 2.5rem 2.5rem 2rem;
+    width: 100%;
+    max-width: 440px;
+}
+
+.et-auth-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--et-green);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.et-auth-subtitle {
+    color: var(--et-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.et-auth-heading {
+    font-size: 1.65rem;
+    margin-bottom: 0.25rem;
+    color: var(--et-text);
+}
+
+/* ── Form Controls ──────────────────────────────────────────── */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--et-text);
+    margin-bottom: 0.35rem;
+}
+
+.form-control, .form-select {
+    border: 1.5px solid var(--et-border);
+    border-radius: var(--et-radius);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    color: var(--et-text);
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--et-green);
+    box-shadow: 0 0 0 3px rgba(26,122,74,0.12);
+    outline: none;
+}
+
+.form-control.is-invalid { border-color: var(--et-danger); }
+.invalid-feedback { font-size: 0.8rem; color: var(--et-danger); }
+
+/* Password strength bar */
+.et-strength-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--et-border);
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.et-strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    transition: width 0.3s, background 0.3s;
+}
+
+/* Input group (password show/hide) */
+.input-group .btn-outline-secondary {
+    border-color: var(--et-border);
+    color: var(--et-muted);
+    border-radius: 0 var(--et-radius) var(--et-radius) 0 !important;
+}
+
+.input-group .form-control {
+    border-radius: var(--et-radius) 0 0 var(--et-radius) !important;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn-et-primary {
+    background: var(--et-green);
+    color: #fff;
+    border: none;
+    border-radius: var(--et-radius);
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    width: 100%;
+    transition: background 0.15s, transform 0.1s;
+    cursor: pointer;
+}
+
+.btn-et-primary:hover { background: var(--et-green-dark); color: #fff; }
+.btn-et-primary:active { transform: scale(0.98); }
+.btn-et-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.btn-et-link {
+    background: none;
+    border: none;
+    color: var(--et-green);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-et-link:hover { text-decoration: underline; color: var(--et-green-dark); }
+
+/* ── Auth Divider ────────────────────────────────────────────── */
+.et-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    color: var(--et-muted);
+    font-size: 0.8rem;
+}
+
+.et-divider::before,
+.et-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--et-border);
+}
+
+/* ── Alert / Flash Messages ─────────────────────────────────── */
+.alert {
+    border-radius: var(--et-radius);
+    font-size: 0.875rem;
+    border: none;
+    padding: 0.85rem 1rem;
+}
+
+.alert-success { background: #e8f5ee; color: #145c38; }
+.alert-danger   { background: #fdecea; color: #8b1a12; }
+.alert-warning  { background: #fef9e7; color: #7d5a00; }
+.alert-info     { background: #e7f3fe; color: #0a4c8a; }
+
+/* ── Cards (general) ─────────────────────────────────────────── */
+.et-card {
+    background: var(--et-card-bg);
+    border: 1px solid var(--et-border);
+    border-radius: var(--et-radius-lg);
+    box-shadow: var(--et-shadow);
+    padding: 1.5rem;
+}
+
+/* ── Tables ──────────────────────────────────────────────────── */
+.table {
+    font-size: 0.875rem;
+    color: var(--et-text);
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--et-muted);
+    border-bottom: 2px solid var(--et-border);
+    padding: 0.75rem 1rem;
+}
+
+.table tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    border-color: var(--et-border);
+}
+
+.table tbody tr:hover { background: var(--et-surface); }
+
+/* ── Badges ──────────────────────────────────────────────────── */
+.badge-et-success { background: #e8f5ee; color: var(--et-green); font-weight: 500; }
+.badge-et-danger  { background: #fdecea; color: var(--et-danger); font-weight: 500; }
+.badge-et-warning { background: #fef9e7; color: #a16207; font-weight: 500; }
+
+/* ── Page heading ────────────────────────────────────────────── */
+.et-page-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.et-page-subtitle {
+    color: var(--et-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.75rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 576px) {
+    .et-auth-card { padding: 1.75rem 1.25rem; }
+    .et-main { padding: 1.5rem 0 2rem; }
+}
